@@ -1,0 +1,36 @@
+function Data=AmpNormalize(Data,varargin)
+
+%% Normalize Data by Amplitude
+% Input: Data
+% varargin{1}:prtile of Data to define low and high limit for calculating
+% Amplitude;eg: [10 90], 90% perctile and 10% perctile of the Data is
+% used to define the amplitude;
+
+
+if nargin==1
+   LowT=nanmin(Data(:));
+   HighT=nanmax(Data(:));
+   NanVec=[0 0];
+elseif nargin==2
+   prcTh=varargin{1};
+   temp=prctile(Data(:),prcTh);
+
+   LowT=temp(1);
+   HighT=temp(2);
+   NanVec=[0 0];
+
+elseif nargin==3
+   prcTh=varargin{1};
+   temp=prctile(Data(:),prcTh);
+
+   LowT=temp(1);
+   HighT=temp(2);
+   NanVec=varargin{2};
+
+end
+
+Data(Data<LowT)=nan;
+Data(Data>HighT)=nan;
+
+Data=(Data-LowT)/(HighT-LowT);
+

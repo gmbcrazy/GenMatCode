@@ -21,7 +21,7 @@ Type 'q()' to quit R.
 
 > rm(list=ls())
 > library(R.matlab)
-R.matlab v3.6.1 (2016-10-19) successfully loaded. See ?R.matlab for help.
+R.matlab v3.7.0 (2022-08-25 21:52:34 UTC) successfully loaded. See ?R.matlab for help.
 
 Attaching package: 'R.matlab'
 
@@ -29,15 +29,18 @@ The following objects are masked from 'package:base':
 
     getOption, isOpen
 
-> Temp1=readMat("C:/Users/lzhang481/ToolboxAndScript/my program/normal/Workingtemp/R_MultiRepeatAnova.mat");
+> Temp1=readMat("C:/Users/zhangl33/Projects/GenMatCode/Statistics/ANOVAandMixEffect/R/R_MultiRepeatAnova.mat");
 > DataAnova=unlist(Temp1$DataAnova);
 > gSubject=factor(unlist(Temp1$gSubject));
 > gDataType=factor(unlist(Temp1$gDataType));
 > gSession=factor(unlist(Temp1$gSession));
 > Data.Anova<-data.frame(rt=as.vector(DataAnova),gSubject,gSession,gDataType)
 > A=summary(aov(rt ~ gSession*gDataType + Error(gSubject/(gSession*gDataType)), data=Data.Anova));
-> sink("C:/Users/lzhang481/ToolboxAndScript/my program/normal/Workingtemp/ANOVA-RepeatedMeasures.txt");print(A);sink(); 
+Warning message:
+In aov(rt ~ gSession * gDataType + Error(gSubject/(gSession * gDataType)),  :
+  Error() model is singular
+> sink("C:/Users/zhangl33/Projects/GenMatCode/Statistics/ANOVAandMixEffect/R/Workingtemp/ANOVA-RepeatedMeasures.txt");print(A);sink(); 
 > 
 > proc.time()
    user  system elapsed 
-   0.21    0.15    0.34 
+   5.85    0.12    5.92 

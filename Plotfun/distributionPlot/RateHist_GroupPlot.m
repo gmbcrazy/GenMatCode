@@ -146,16 +146,72 @@ else
  
 
 end
+
+
+dfX=median(diff(X))/10;
 for i=1:length(RateAll)
-    if size(RateAll{i},1)==length(X)
+    plotX1(i)=(i-1)*dfX/2;
+end
+
+
+
+%%Old
+for i=1:length(RateAll)
+    plotX2=plotX1(i)+X;
+    if size(RateAll{i},1)==1
 %     a(i)=error_area(X,nanmean(RateAll{i},2),ste(RateAll{i}'),Color(i,:),0.4);
-    ErrorBarPlotLU(X,nanmean(RateAll{i},1),ste(RateAll{i}'),Color(i,:),Param.PlotType,Param.Marker{i},1);
+    ErrorBarPlotLU(plotX2,nanmean(RateAll{i},1),zeros(size(plotX2)),Color(i,:),Param.PlotType,Param.Marker{i},1);
     else
 %     a(i)=error_area(X,nanmean(RateAll{i}),ste(RateAll{i}),Color(i,:),0.4);
-    ErrorBarPlotLU(X,nanmean(RateAll{i}),ste(RateAll{i}),Color(i,:),Param.PlotType,Param.Marker{i},1);
+    ErrorBarPlotLU(plotX2,nanmean(RateAll{i}),ste(RateAll{i}),Color(i,:),Param.PlotType,Param.Marker{i},1);
     end
     hold on;
 end
+%%Old
+
+%%new
+% for i=1:length(RateAll)
+%     plotX2=plotX1(i)+X;
+% 
+%     if size(RateAll{i},1)==length(X)
+% %     a(i)=error_area(X,nanmean(RateAll{i},2),ste(RateAll{i}'),Color(i,:),0.4);
+%     ErrorBarPlotLU(plotX2,nanmean(RateAll{i},2),ste(RateAll{i}'),Color(i,:),2,1);
+%     else
+% %     a(i)=error_area(X,nanmean(RateAll{i}),ste(RateAll{i}),Color(i,:),0.4);
+%     ErrorBarPlotLU(plotX2,nanmean(RateAll{i}),ste(RateAll{i}),Color(i,:),2,1);
+%     end
+%     hold on;
+%     if Param.statisP==1
+%       if ~isempty(MarkSigGroup{iGroup})
+%          if size(RateAll{i},1)==length(X)
+% %     a(i)=error_area(X,nanmean(RateAll{i},2),ste(RateAll{i}'),Color(i,:),0.4);
+%            ErrorBarPlotLU(plotX2(MarkSigGroup{iGroup}),nanmean(RateAll{i}(:,MarkSigGroup{iGroup}),2),ste(RateAll{i}(:,MarkSigGroup{iGroup})'),Color(i,:),4,1);
+%            else
+% %     a(i)=error_area(X,nanmean(RateAll{i}),ste(RateAll{i}),Color(i,:),0.4);
+%            ErrorBarPlotLU(plotX2(MarkSigGroup{iGroup}),nanmean(RateAll{i}(:,MarkSigGroup{iGroup})),ste(RateAll{i}(:,MarkSigGroup{iGroup})),Color(i,:),4,1);
+%          end
+%       end
+% 
+%     end
+% end    
+
+%%new
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 if nargout==1
    varargout{1}=1;
@@ -272,6 +328,7 @@ elseif PlotMode==2||PlotMode==4
         for i=1:length(x)
 % %         plot(x(i),y_mean(i),'color',barColor(i,:),'linestyle','none','marker','o','markersize',10);hold on
 % %         plot([x(i) x(i)],y_mean(i)+[-y_errorbar(i) y_errorbar(i)],'color',barColor(i,:));
+            
         plot([x(i) x(i)],y_mean(i)+[-y_errorbar(i) y_errorbar(i)],'color',barColor(i,:),'linewidth',1);
 
         if PlotMode==2

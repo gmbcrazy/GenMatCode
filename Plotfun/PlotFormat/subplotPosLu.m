@@ -1,4 +1,4 @@
-function subplotPosLu(PosMatX,PosMatY,irow,icol,varargin)
+function t=subplotPosLu(PosMatX,PosMatY,irow,icol,varargin)
 
 %%PosMatX, give the width of subplot, where PosMatX(i,j) give the width of
 %%the row i and col j panels
@@ -41,4 +41,4 @@ end
 
 tempy=1-P.yTop-(irow-1)*P.yInt-sum(PosMatY(1:irow,icol));
 
-subplot('position',[tempx,tempy,PosMatX(irow,icol),PosMatY(irow,icol)]);
+t=subplot('position',[tempx,tempy,PosMatX(irow,icol),PosMatY(irow,icol)]);

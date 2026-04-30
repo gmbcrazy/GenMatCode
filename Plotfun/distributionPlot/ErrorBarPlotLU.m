@@ -109,6 +109,7 @@ if ~isfield(GroupPair,'GroupName')
 end
 GName=GroupPair.GroupName;
 
+
    if isempty(GroupPair.Pair)
    for i=1:length(x) 
        for j=(i+1):length(x)
@@ -215,7 +216,7 @@ else
         yTemp{ii}(1:Num(ii),1)=y_mean{ii}(:);
             if GroupPair.SamplePlot==1
 
-        plot(xTemp{ii}(1:Num(ii)),yTemp{ii}(1:Num(ii)),'color',[0.6 0.6 0.6],'linestyle','none','marker','.','markersize',2);
+        plot(xTemp{ii}(1:Num(ii)),yTemp{ii}(1:Num(ii)),'color',[0.6 0.6 0.6],'linestyle','none','marker','.','markersize',5);
         hold on;  
         
 %         end
@@ -304,6 +305,10 @@ else
     if ~isfield(GroupPair,'LimY')
        GroupPair.LimY=[min(tempMean)-max(tempStd)*1.5 max(tempMean)+max(tempStd)*1.5];
     end
+
+
+
+
 
     ShowTemp(1,:)='                                                                        ';
   
@@ -471,7 +476,7 @@ else
 
                 plot(xP,yP+deltaY,'k-');
 %                 plot(mean(xP),yP+abs(diff(GroupPair.LimY))/100+deltaY,['k' sigSign{iq}]);
-%                  text(mean(xP),mean(yP)+deltaY,sigSign{iq},'horizontalalignment','center','verticalalignment','baseline','fontsize',10,'fontname','time new roman');
+                 text(mean(xP),mean(yP)+deltaY,sigSign{iq},'horizontalalignment','center','verticalalignment','baseline','fontsize',10,'fontname','time new roman');
 
                 continue;
              end
@@ -492,8 +497,26 @@ else
           TempText=[GName{ii} ' ' num2str(nanmean(y_mean{ii}(:))) ' ± ' num2str(nanstd(y_mean{ii}(:))) ' n=' num2str(length(y_mean{ii}))];
           ShowTemp(end+1,1:length(TempText))=TempText;
 
+
+          [h,pTemp,~,statsTemp]=ttest(y_mean{ii}(:));
+          TempText=[GName{ii} ' ,  t' num2str(statsTemp.df) '=' num2str(statsTemp.tstat) ',p=' num2str(pTemp)];
+          ShowTemp(end+1,1:length(TempText))=TempText;
+          
+          clear statsTemp pTemp
       end
    
+
+      TempText='mean ± sem';
+      ShowTemp(end+1,1:length(TempText))=TempText;
+
+      for ii=1:length(y_mean)
+
+          TempText=[GName{ii} ' ' num2str(nanmean(y_mean{ii}(:))) ' ± ' num2str(ste(y_mean{ii}(:))) ' n=' num2str(length(y_mean{ii}))];
+          ShowTemp(end+1,1:length(TempText))=TempText;
+         
+
+      end
+
 
 stats.p_Pair=p;
 stats.t_Pair=Tstat;
@@ -510,3 +533,4 @@ stats.crit_p=crit_p;
     end
 end
 % set(gca,'xlim',[x(1)-1 x(end)+1],'xtick',[]);
+set(gca,'XTick',x,'XTicklabel',GName);

@@ -112,13 +112,13 @@ classdef Violin_halfRight < handle
             
             %%% adjust pos for half violins, alp 11/9/21
             % if input n is odd, plot left side, if even, plot right
-            isOdd = mod(pos,2) == 1;
-            if isOdd
-                shift = -1; 
-            else
-                shift = 1; 
-            end
-            
+            % isOdd = mod(pos,2) == 1;
+            % if isOdd
+            %     shift = -1; 
+            % else
+            %     shift = 1; 
+            % end
+             shift = 1; 
             % reset pos to be the desired x value
 %             frac = pos/2;
 %             pos = ceil(frac); 

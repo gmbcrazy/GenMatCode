@@ -1,4 +1,4 @@
-function a=Multi2DDensity(xx,yy,XBin,YBin,ComColor,varargin)   
+function [a,peak]=Multi2DDensity(xx,yy,XBin,YBin,ComColor,varargin)   
 
 if nargin==6
    Param=varargin{1};
@@ -10,7 +10,7 @@ end
 if isnumeric(xx)
     H = hist2dLU([xx(:),yy(:)],XBin(:),YBin(:));
     HistData=SmoothDec(H,[2,2]);
-    
+    peak=max(HistData(:));
     AlphaTemp=HistData;
 %     Scale=max(max(AlphaTemp))-min(min(AlphaTemp));
 %     AlphaTemp=(AlphaTemp-min(min(AlphaTemp)))/Scale;
@@ -18,6 +18,7 @@ if isnumeric(xx)
     AlphaTemp=(AlphaTemp-Clim(1))/diff(Clim);
 %     AlphaTemp(AlphaTemp<=Clim(1))=0;
     AlphaTemp(AlphaTemp>=1)=1;
+    AlphaTemp(AlphaTemp<0)=0;
     a=surf(XBin,YBin,AlphaTemp,'facecolor',ComColor(1,:));grid off
 
     a.AlphaData = AlphaTemp;    % set vertex transparencies
@@ -25,8 +26,10 @@ if isnumeric(xx)
     a.EdgeAlpha=0;
     hold on;
 else
-    for i=1:length(Phase)
-        a(i)=Multi2DDensity(xx{i},yy{i},XBin,YBin,ComColor(i,:),Param);
+    for i=1:length(xx)
+        % i=8
+        [a(i),peak(i)]=Multi2DDensity(xx{i},yy{i},XBin,YBin,ComColor(i,:),Param);
+        
     end
 end
 

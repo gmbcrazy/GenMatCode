@@ -1,9 +1,10 @@
-function varargout=MarkovState_Plot(TransitionMatrix,CountsState,ComColor,Param)
+function varargout=MarkovState_Plot(TransitionMatrix,CountsState,ComColor)
 
 %%%%%[G,p]=MarkovState_Plot(TransitionMatrix,ComColor,Param)
 if isempty(TransitionMatrix)
    varargout{1}=[];
    varargout{2}=[];
+
    return;
 end
 TransitionMatrix(isnan(TransitionMatrix))=0;
@@ -12,12 +13,14 @@ X=squeeze(TransitionMatrix);
 n=size(X,1);
 Degree=sum(sum(X),1)/sum(sum(X));
 Degree=CountsState/sum(CountsState);
-
-for i=1:size(X,1)
-    X(i,:)=X(i,:)/sum(X(i,:)); 
-end
+% G.Nodes=Degree;
+% for i=1:size(X,1)
+%     X(i,:)=X(i,:)/sum(X(i,:)); 
+% end
 
 G = digraph(X);
+G.Nodes.Weight=Degree;
+
 G.Edges.Weight(isnan(G.Edges.Weight))=0;
 weights=G.Edges.Weight;
 varargout{1}=G;
@@ -34,15 +37,27 @@ else
 
 end
 % p.LineWidth=(weights-min(weights)+0.1)*15;
-p.LineWidth=(weights-min([0.2,min(weights)])+0.01)*20;
+p.LineWidth=(weights-min([0.2,min(weights)])+0.01)*5;
 % p.Marker='^';
-p.MarkerSize=(Degree-min([0.2,min(Degree)])+0.01)*50;
-p.EdgeLabel=showNum(weights,2);
-p.NodeLabel=showNum(Degree,2);
+p.MarkerSize=(Degree-min([0.2,min(Degree)])+0.01)*40;
+% p.EdgeLabel=showNum(weights,2);
+% p.NodeLabel=showNum(Degree,2);
 
+for i=1:length(p.EdgeLabel)
+    if weights(i)==0
+       p.EdgeLabel{i}='';
+    end
+
+end
+for i=1:length(p.NodeLabel)
+
+    if Degree(i)==0
+       p.NodeLabel{i}='';
+    end
+end
 % p.ArrowSize=weights*30;
 % p.ArrowSize=mean(weights)*30;
-p.ArrowSize=10;
+p.ArrowSize=5;
 
 varargout{2}=p;
 set(gca,'xtick',[],'ytick',[],'xcolor',[0.99 0.99 0.99],'ycolor',[0.99 0.99 0.99])
@@ -53,4 +68,4 @@ highlight(p,iN,'NodeColor',ComColor(iN,:));
 end
 % axes('Color','none','XColor','none');
 end
-p.EdgeAlpha=1;
+p.EdgeAlpha=0.8;

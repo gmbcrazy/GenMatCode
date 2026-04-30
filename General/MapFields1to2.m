@@ -1,3 +1,4 @@
+
 function structData=MapFields1to2(struct1,struct2)
 
 %%%%Transfering subfields of struct variable 1 to Variable 2

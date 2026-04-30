@@ -1,10 +1,13 @@
 function [R,RFisher,p]=corrfMRI(X)
 
 %%%%Input X is a*b matrix, a is length of time series, b is channel num
-
+X=gpuArray(X);
 [~,b]=size(X);
 
 [R,p]=corrcoef(X);
+
+R = gather(R);
+p = gather(p);
 % R=zeros(size(X,2));
 % % 
 % for i=1:b
@@ -24,5 +27,6 @@ RFisher=real(0.5.*log((R+1)./(1-R)));
 for i=1:b
     RFisher(i,i)=Inf;
 end
-
+R = gather(R);
+RFisher = gather(RFisher);
 

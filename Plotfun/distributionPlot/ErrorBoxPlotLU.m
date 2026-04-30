@@ -66,15 +66,19 @@ if isempty(GroupPair)
    GroupPair.SamplePlot=1; %%%%%%%%%Plot Individual Sample Point
    GroupPair.SamplePairedPlot=1; %%%%%%%%%Dash line for paired comparison sample
    GroupPair.LimY=[0 GroupPair.SignY*1.2];
-
+   GroupPair.ANOVA=1;
 end
 
 if ~isfield(GroupPair,'GroupName')
+   % GroupPair.GroupName={};
    for i=1:length(x) 
-       GroupPair.GroupName{i}=['group' num2str(i)];
+       GName{i}=['group' num2str(i)];
    end
+else
+       GName=GroupPair.GroupName;
+
 end
-GName=GroupPair.GroupName;
+% GName=GroupPair.GroupName;
 
 
    if isempty(GroupPair.Pair)
@@ -161,10 +165,11 @@ GName=GroupPair.GroupName;
 %     boxplot(data{i}(:),x(i)+0.1,'notch','off','color',colorPlot(i,:),'symbol','','boxstyle','filled','positions',x(i)+0.1);hold on;
     boxplot(data{i}(:),x(i)+0.1,'notch','off','color',colorPlot(i,:),'symbol','','boxstyle','filled','positions',x(i)+0.1);hold on;
 
-set(gca,'tickdir','out','FontUnits','points','xtick',[],'yticklabel',[],'xlim',[min(x)-0.7 max(x)+0.7],'xticklabel',{'' '' '' '' ''},'xtick',x,'box','off','fontsize',12,'color',[1 1 1],'xcolor',[0 0 0],'ycolor',[0 0 0],'linewidth',0.5);
 
-end
+    end
+    % set(gca,'tickdir','out','FontUnits','points','xtick',[],'yticklabel',[],'xlim',[min(x)-0.7 max(x)+0.7],'xticklabel',{'' '' '' '' ''},'xtick',x,'box','off','fontsize',12,'color',[1 1 1],'xcolor',[0 0 0],'ycolor',[0 0 0],'linewidth',0.5);
 
+    set(gca,'tickdir','out','FontUnits','points','xtick',x+0.1,'yticklabel',[],'xlim',[min(x)-0.7 max(x)+0.7],'xticklabel',{},'xtick',x,'box','off','fontsize',12,'color',[1 1 1],'xcolor',[0 0 0],'ycolor',[0 0 0],'linewidth',0.5);
     
     
     if ~isfield(GroupPair,'SignY')
@@ -176,6 +181,7 @@ end
 
     ShowTemp(1,:)='                                                                        ';
   
+    if GroupPair.ANOVA==1
     clear ANOVAtext;
 
         RGroup=unique(RGroupID);
@@ -199,13 +205,14 @@ end
      %%%%%%%%regroup the the same group but different measurements together
 
       %%%%%%%in case of missing value 
+
       for iNan=1:length(zTemp)
           nanI=find(sum(isnan(zTemp{iNan}),2)>0);
           zTemp{iNan}(nanI,:)=[];
       end
       %%%%%%%in case of missing value 
 
-      [p, table, Astats] = anova_rm(zTemp,'off');
+       [p, table, Astats] = anova_rm(zTemp,'off');
 
       
       
@@ -254,6 +261,7 @@ end
    end
    TempText=' ';
    ShowTemp(end+1,1:length(TempText))=TempText;
+    end
    TempText='Pairwise Comparison';
    ShowTemp(end+1,1:length(TempText))=TempText;
 

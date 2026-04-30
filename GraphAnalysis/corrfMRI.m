@@ -4,7 +4,9 @@ function [R,RFisher,p]=corrfMRI(X)
 
 [~,b]=size(X);
 
-[R,p]=corrcoef(X);
+% [R,p]=corrcoef(X);
+[R,p]=corr(X,'type','Pearson','rows','pairwise');
+
 % R=zeros(size(X,2));
 % % 
 % for i=1:b

@@ -1,7 +1,16 @@
 function Outstats=RateHist_Stats(RateAll,Param)
+% RateHist_Stats performs statistical analysis on rate data across time and groups.
+%
+% Inputs:
+% RateAll - Cell array where each cell contains a matrix (measurements x time).
+% Param - Structure with parameters for the statistical analysis.
+%
+% Output:
+% Outstats - Structure containing the statistical results.
 
+% Path to the folder containing R scripts for ANOVA
 %%%%%%%RateAll is cell variable, RateAll{1} is a matrix, meansurements x time.
-Rfolder = 'C:\Users\lzhang481\ToolboxAndScript\GenMatCode\Statistics\ANOVAandMixEffect\R\';
+Rfolder = 'C:\Users\zhangl33\Projects\GenMatCode\Statistics\ANOVAandMixEffect\R\';
 % Param.Paired=1;
 % Param.RepeatAnova=1; %%objects was repeated measured across time and
 % group.   -> thus Param.TimeRepeatAnova==1&&Param.GroupRepeatAnova==1
@@ -12,12 +21,11 @@ Rfolder = 'C:\Users\lzhang481\ToolboxAndScript\GenMatCode\Statistics\ANOVAandMix
 % Param.GroupRepeatAnova==1; %%same objects was repeated measured across
 % different groups.
 
-Cnum=length(RateAll);
-% % if Param.RepeatAnova==1
-% %    Param.TimeRepeatAnova=1;
-% %    Param.GroupRepeatAnova=1;
-% % end
 
+% Initialize variables
+Cnum=length(RateAll);
+
+% Check if TimeRepeatAnova is enabled and if TimeComparison is not provided
 if Param.TimeRepeatAnova==1
    if ~isfield(Param,'TimeComparison')
       Param.TimeComparison=0;   %%%%%%Paired Test across time;
@@ -25,65 +33,67 @@ if Param.TimeRepeatAnova==1
 end
 
 
-
+% Transpose matrices if TimeCol is set to 0
 if Param.TimeCol==0
          for i=1:Cnum
              RateAll{i}=RateAll{i}';
          end
 end
+
+% Set default values for correction method and significance level if not provided
 if ~isfield(Param,'CorrName')
 Param.Q=0.05;
 Param.CorrName='fdr';   %%%methold for multi-compairson
 end
 
-        GgroupAll=[];
-        Gbin=[];
-        gSubject=[];
-        DataAnova=[];
-        TempSubjNum=0;
-        for iCom=1:Cnum
-            if Param.TimeRepeatAnova==1&&Param.GroupRepeatAnova==1
-            DataAnova=[DataAnova;RateAll{iCom}];
-            GgroupAll=[GgroupAll;zeros(size(RateAll{iCom}))+iCom];
-            Gbin=[Gbin;repmat([1:size(RateAll{iCom},2)],size(RateAll{iCom},1),1)];
-            gSubject=[gSubject;repmat([1:size(RateAll{iCom},1)]',1,size(RateAll{iCom},2),1)];
-%             elseif Param.TimeRepeatAnova==1&&Param.GroupRepeatAnova==0
-%             DataAnova=[DataAnova;RateAll{iCom}];
-%             GgroupAll=[GgroupAll;zeros(size(RateAll{iCom}))+iCom];
-%             Gbin=[Gbin;repmat([1:size(RateAll{iCom},1)]',1,size(RateAll{iCom},2))];
-%             gSubject=[gSubject;repmat([1:size(RateAll{iCom},2)]+TempSubjNum,size(RateAll{iCom},1),1)];
-%             TempSubjNum=max(gSubject(:));
-            else
-            temp1=RateAll{iCom};
-            DataAnova=[DataAnova;temp1(:)];
-             temp1=zeros(size(RateAll{iCom}))+iCom;
-            GgroupAll=[GgroupAll;temp1(:)];
-             temp1=repmat([1:size(RateAll{iCom},2)],size(RateAll{iCom},1),1);
-            Gbin=[Gbin;temp1(:)];
-            temp1=repmat([1:size(RateAll{iCom},1)]',1,size(RateAll{iCom},2),1);
-            gSubject=[gSubject;temp1(:)];
-            TempSubjNum=max(gSubject(:));
- 
-            end
-            
-           
-        end 
-DataAnova=DataAnova(:);
-gSession=Gbin(:);
-gSubject=gSubject(:);
-gDataType=GgroupAll(:);
-save([Rfolder 'R_MultiRepeatAnova.mat'],'DataAnova','gSubject','gDataType','gSession','-v6');
+% Initialize variables for ANOVA
+GgroupAll = [];
+Gbin = [];
+gSubject = [];
+DataAnova = [];
+TempSubjNum = 0;
+
+% Prepare data for ANOVA based on the type of repeated measures
+for iCom = 1:Cnum
+    if Param.TimeRepeatAnova == 1 && Param.GroupRepeatAnova == 1
+        DataAnova = [DataAnova; RateAll{iCom}];
+        GgroupAll = [GgroupAll; zeros(size(RateAll{iCom})) + iCom];
+        Gbin = [Gbin; repmat([1:size(RateAll{iCom}, 2)], size(RateAll{iCom}, 1), 1)];
+        gSubject = [gSubject; repmat([1:size(RateAll{iCom}, 1)]', 1, size(RateAll{iCom}, 2), 1)];
+    else
+        temp1 = RateAll{iCom};
+        DataAnova = [DataAnova; temp1(:)];
+        temp1 = zeros(size(RateAll{iCom})) + iCom;
+        GgroupAll = [GgroupAll; temp1(:)];
+        temp1 = repmat([1:size(RateAll{iCom}, 2)], size(RateAll{iCom}, 1), 1);
+        Gbin = [Gbin; temp1(:)];
+        temp1 = repmat([1:size(RateAll{iCom}, 1)]', 1, size(RateAll{iCom}, 2), 1);
+        gSubject = [gSubject; temp1(:)];
+        TempSubjNum = max(gSubject(:));
+    end
+end
+
+
+% Convert data to column vectors for ANOVA
+DataAnova = DataAnova(:);
+gSession = Gbin(:);
+gSubject = gSubject(:);
+gDataType = GgroupAll(:);
+
+% Save data for R script
+save([Rfolder 'R_MultiRepeatAnova.mat'], 'DataAnova', 'gSubject', 'gDataType', 'gSession', '-v6');
 
 
 
+% Initialize variables for pairwise comparisons
+Ppair = [];
+ii = 1;
+GroupPair = [];
+ShowPair = repmat(' ', 1, 100);
 
-  Ppair=[];
-  ii=1;
-  GroupPair=[];
-     
-  ShowPair='                                                                                                '; 
 
-  if Param.TimeComparison==0
+  % Perform group comparisons
+if Param.TimeComparison==0
    if Param.Paired==1
   TempText=' Paired-ttest';
   else
@@ -96,6 +106,7 @@ clear TempText
 
   for i=1:Cnum
          for j=i+1:Cnum
+
              for ti=1:size(RateAll{i},2)
                  clear TempText
                  if Param.Paired==1&&Param.RepeatAnova==1
@@ -104,7 +115,18 @@ clear TempText
                
                  else
                     [h,Ppair(ii,ti),~,tstat(ii,ti)]=ttest2(RateAll{i}(:,ti),RateAll{j}(:,ti));
-                    [PpairRank(ii,ti),h,Rankstat(ii,ti)]=ranksum(RateAll{i}(:,ti),RateAll{j}(:,ti));
+                    if length(RateAll{i}(:,ti))>1&&length(RateAll{j}(:,ti))>1
+                        [PpairRank(ii,ti),h,tempRankStat]=ranksum(RateAll{i}(:,ti),RateAll{j}(:,ti));
+                        if ~isfield(tempRankStat,'zval')
+                           tempRankStat.zval=nan;
+                        end
+                        Rankstat(ii,ti)=tempRankStat;
+                        clear tempRankStat;
+                    else
+                        PpairRank(ii,ti)=nan; 
+                        Rankstat(ii,ti).ranksum=nan;
+                        Rankstat(ii,ti).zval=nan;
+                    end
 
                  end
                 TempText=[Param.BinName ' ' num2str(Param.Bin(ti))  ',Group' num2str(i) '-Group' num2str(j) ' ,t' num2str(tstat(ii,ti).df) '=' num2str(tstat(ii,ti).tstat) ', p=' num2str(Ppair(ii,ti))];
@@ -129,7 +151,6 @@ clear TempText
      %%%%%%%%%%%%Group comparison for each time point 
       TempText='Group Comparison for Each Time Point';
       ShowPair(end+1,1:length(TempText))=TempText;
-
       
         for i=1:Cnum
          for j=i+1:Cnum
@@ -159,7 +180,7 @@ clear TempText
              GroupPair=[GroupPair;[i j]];
          end
   end
-     %%%%%%%%%%%%Group comparison for each time point 
+
 
       
      %%%%%%%%%%%%Time comparison for each Group 
@@ -200,11 +221,11 @@ clear TempText
      
  Show(1,:)='                                                                        ';
 
-     
+% Perform ANOVA using R script if both TimeRepeatAnova and GroupRepeatAnova are enabled     
 if Param.TimeRepeatAnova==1&&Param.GroupRepeatAnova==1
 %%%%%%%using R script for anova;
-RunRcode([Rfolder 'anovaR.R'],'C:\Program Files\R\R-3.5.0\bin')
-ResultFile='C:\Users\lzhang481\ToolboxAndScript\my program\normal\Workingtemp\ANOVA-RepeatedMeasures.txt';
+RunRcode([Rfolder 'anovaR.R'],'C:\Users\zhangl33\OneDrive - National Institutes of Health\Documents\R\R-3.5.0\bin')
+ResultFile='C:\Users\zhangl33\Projects\GenMatCode\Statistics\ANOVAandMixEffect\R\Workingtemp\ANOVA-RepeatedMeasures.txt';
 movefile(ResultFile,[Param.PathSave '_R_RepeatAnova.txt']);
 
 % % % ResultFile=RepAnova2_withR(Data,Dependent,SavePath)
@@ -329,7 +350,7 @@ end
  
  
  
- 
+ % Apply FDR correction if specified
  if strmatch(Param.CorrName,'fdr')
     clear sigSign
     for iq=1:length(Param.Q)
@@ -363,7 +384,7 @@ end
  
  end
  
- 
+ % Save results to a text file if specified
      if isfield(Param,'PathSave')
        if Param.RepeatAnova==1 %%%%using R for first level anova 
            %%%%%thus a .txt was created; here appending rest context to an

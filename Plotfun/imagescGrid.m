@@ -1,4 +1,4 @@
-function imagescGrid(varargin)
+function b=imagescGrid(varargin)
 
 
 
@@ -18,7 +18,7 @@ end
 
 
 
-imagesc(x,y,z);hold on
+b=imagesc(x,y,z);hold on
 
 stepX=x(2)-x(1);
 stepY=y(2)-y(1);

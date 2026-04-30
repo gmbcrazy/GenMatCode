@@ -114,6 +114,7 @@ if isempty(GroupPair)
    GroupPair.LimY=[0 GroupPair.SignY*1.2];
    GroupPair.Marker={'o'};
    GroupPair.ViolinLR=zeros(1,length(x));
+   GroupPair.ANOVA=1;
 end
 
 
@@ -201,7 +202,11 @@ else
 
     
     RGroup=unique(RGroupID);
-    
+    for iGroup=1:length(RGroup)
+        Data=[Data;y_data{iGroup}(:)];
+        Group=[Group;zeros(size(y_data{iGroup}(:)))+iGroup];
+    end
+
     
     GroupPair2=GroupPair;
     GroupPair2.Marker=Marker;
@@ -221,8 +226,10 @@ else
     
     ShowTemp(1,:)='                                                                        ';
   
-    clear ANOVAtext;
+ if GroupPair.ANOVA==1
 
+    clear ANOVAtext;
+   yTemp=y_data;
    if Datatype==1
 %        zTemp=yTemp;
 %       for iNan=1:length(zTemp)
@@ -297,6 +304,7 @@ else
    end
    TempText=' ';
    ShowTemp(end+1,1:length(TempText))=TempText;
+     end
    TempText='Pairwise Comparison';
    ShowTemp(end+1,1:length(TempText))=TempText;
 
@@ -354,7 +362,7 @@ stats.PairGroup=GroupPair.Pair;
            r1(igroup)=ii;
            c1(igroup)=iii;
            if RGroupID(ii)==RGroupID(iii)
-              [pRank(igroup),~,Rankstat(igroup)]=signrank(yTemp1,yTemp2);
+              [pRank(igroup),~,Rankstat]=signrank(yTemp1,yTemp2);
               if sum(isnan(yTemp1))==length(yTemp1)||sum(isnan(yTemp2))==length(yTemp2)
                  TempText=[ GName{ii} '-' GName{iii},'Nan Values'];
                  ShowTemp(end+1,1:length(TempText))=TempText;
@@ -362,7 +370,7 @@ stats.PairGroup=GroupPair.Pair;
                   continue;
               end
                TempText=[ GName{ii} '-' GName{iii},...
-' ,signedrank=' num2str(Rankstat(igroup).signedrank) ',p=' num2str(pRank(igroup))];
+' ,signedrank=' num2str(Rankstat.signedrank) ',p=' num2str(pRank(igroup))];
            ShowTemp(end+1,1:length(TempText))=TempText;
 
            else
@@ -374,9 +382,9 @@ stats.PairGroup=GroupPair.Pair;
                   continue;
               end
 
-              [pRank(igroup),~,Rankstat(igroup)]=ranksum(yTemp1,yTemp2);
+              [pRank(igroup),~,Rankstat]=ranksum(yTemp1,yTemp2);
                          TempText=[ GName{ii} '-' GName{iii},...
-' ,ranksum=' num2str(Rankstat(igroup).ranksum) ',p=' num2str(pRank(igroup))];
+' ,ranksum=' num2str(Rankstat.ranksum) ',p=' num2str(pRank(igroup))];
            ShowTemp(end+1,1:length(TempText))=TempText;
 
            end
@@ -487,6 +495,10 @@ stats.PairGroup=GroupPair.Pair;
           TempText=[GName{ii} ' ' num2str(nanmean(y_data{ii}(:))) ' ± ' num2str(nanstd(y_data{ii}(:))) ' n=' num2str(length(y_data{ii}))];
           ShowTemp(end+1,1:length(TempText))=TempText;
          
+          [h,pTemp,~,statsTemp]=ttest(y_data{ii}(:));
+          TempText=[GName{ii} ' ,  t' num2str(statsTemp.df) '=' num2str(statsTemp.tstat) ',p=' num2str(pTemp)];
+          ShowTemp(end+1,1:length(TempText))=TempText;
+
 
       end
    
@@ -513,7 +525,13 @@ stats.PairGroup=GroupPair.Pair;
           TempText=[GName{ii} ' ' num2str(res(2)) ' [' num2str(res(1)) ',' num2str(res(3)) '] n=' num2str(length(y_data{ii}))];
           ShowTemp(end+1,1:length(TempText))=TempText;
 
+          [pTemp,~,statsTemp]=signrank(y_data{ii}(:))
+          TempText=[GName{ii} ' ,signedrank=' num2str(statsTemp.signedrank) ',p=' num2str(pTemp)];
+           ShowTemp(end+1,1:length(TempText))=TempText;
+
       end
+
+
 
       
 

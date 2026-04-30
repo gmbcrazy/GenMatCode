@@ -81,7 +81,7 @@ function [comq,QQ] = fast_mo_sgn(adj,KL)
     
     % Initial Q value
 %     Q = compute_Q_sgn(adj, com);
-    Q=18;
+    Q=2;
     % While changes can be made
     check_nodes = true;
     check_communities = true;

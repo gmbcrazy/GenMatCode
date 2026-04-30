@@ -1,5 +1,5 @@
 
-function copyFormat(path,Folder,DestiFolder,NeedFile)
+function copyFormat(path,Folder,DestiFolder,NeedFile,keyWord)
 
 % if strcmp(pathFolder(end),'\')
 % else
@@ -9,8 +9,13 @@ pathFolder=[path '\' Folder];
 FileList=dir(pathFolder);
 FileList2=dir(DestiFolder);
 
+if nargin==4
+   keyWord='';
+end
+
 CreatFolder=1;
 DestiFolderNew=[DestiFolder '\' Folder];
+
 
 for i=1:length(FileList2)
 
@@ -35,14 +40,24 @@ for ii=1:length(FileList)
         else
         end
     b=strfind(FileList(ii).name,'.');
+    b=max(b);
 % %     FileList(ii).name
 % %     ii
     if ~isempty(b)
     b=min([b+1 length(FileList(ii).name)]);
-    if strcmp(FileList(ii).name(b:end),NeedFile)
-       copyfile([pathFolder '\*.' NeedFile],DestiFolderNew);
-           break
-    end
+      if ~isempty(keyWord)
+        if strcmp(FileList(ii).name(b:end),NeedFile)&(~isempty(strfind(FileList(ii).name,keyWord)))
+            copyfile([pathFolder '\' FileList(ii).name],DestiFolderNew);
+            % break
+        end
+      else
+        if strcmp(FileList(ii).name(b:end),NeedFile)
+            copyfile([pathFolder '\' FilleList(ii).name],DestiFolderNew);
+            % break
+        end
+
+
+      end
     end
 end
 
@@ -53,7 +68,7 @@ for ii=1:length(FileList)
     elseif strcmp(FileList(ii).name,'..')
 
     elseif FileList(ii).isdir
-           copyFormat(pathFolder,FileList(ii).name,DestiFolderNew,NeedFile);
+           copyFormat(pathFolder,FileList(ii).name,DestiFolderNew,NeedFile,keyWord);
     else
 %           b=strfind(FileList(i).name,'.');
 %             if strcmp(FileList(i).name((b(end)+1):end),NeedFile)

@@ -46,7 +46,7 @@ end
 % Y = linspace(Ylo,Yhi,Yn)' ;
 
 Dx = D(:,1) ; Dy = D(:,2) ;
-n = length(D) ;
+n = size(D,1) ;
 
 H = zeros(length(Y),length(X)) ;
 

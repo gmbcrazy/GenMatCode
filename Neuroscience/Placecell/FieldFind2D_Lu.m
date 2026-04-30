@@ -1,4 +1,4 @@
-function Cell=FieldFind2D_Lu(mapO,RateTH,thNum)
+function Cell=FieldFind2D_Lu(mapO,thRateRatio,thNum)
 
 %%%%%%map0: Firing Map
 %%%%%%Firing Rate threshold of Place Field was selected thRateRatio*PeakFiringRate
@@ -8,7 +8,7 @@ PeakRate=max(max(map));
 
 sigMap=zeros(size(map));
 
-% RateTH=PeakRate*thRateRatio;
+RateTH=PeakRate*thRateRatio;
 sigMap(map>=RateTH)=1;
 
 [m,n]=size(map);

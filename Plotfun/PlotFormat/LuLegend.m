@@ -13,6 +13,17 @@ if size(PosXY,1)==2
    PosXY(4,:)=PosXY(2,:);
 end
 
+    if isnumeric(Labels)
+       for i=1:length(Labels)
+        Labels2{i}=num2str(Labels(i));
+       end
+    elseif iscell(Labels)
+
+       Labels2=Labels;
+    else
+    end
+    Labels=Labels2;
+
 hold on;
 if PlotStyle==0
    for i=1:length(Labels)

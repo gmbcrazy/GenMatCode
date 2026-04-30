@@ -113,12 +113,13 @@ classdef Violin_halfLeft < handle
             %%% adjust pos for half violins, alp 11/9/21
             % if input n is odd, plot left side, if even, plot right
             isOdd = mod(pos,2) == 1;
-            if isOdd
-                shift = -1; 
-            else
-                shift = 1; 
-            end
-            
+            shift=-1;
+            % if isOdd
+            %     shift = 1; 
+            % else
+            %     shift = 1; 
+            % end
+            % 
             % reset pos to be the desired x value
 %             frac = pos/2;
 %             pos = ceil(frac); 
@@ -145,6 +146,8 @@ classdef Violin_halfLeft < handle
             end
             [density, value] = ksdensity(data, 'bandwidth', args.Bandwidth);
             density = density(value >= min(data) & value <= max(data));
+            % density=density/sum(density);
+
             value = value(value >= min(data) & value <= max(data));
             value(1) = min(data);
             value(end) = max(data);
@@ -153,8 +156,10 @@ classdef Violin_halfLeft < handle
             if min(data) == max(data)
                 density = 1;
             end
-
-            width = args.Width/max(density);
+            % sum(density)
+            % max(density)
+            width = args.Width/max(density)
+            % width = 0.01;
 
             % plot the data points within the violin area
             if length(density) > 1
