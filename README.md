@@ -2,6 +2,7 @@ General Matlab Code (GenMatCode).
 This is collection of the MATLAB code I developed through my research career. Some of those codes were widely used in muplitple research projects, including some of my publication in following papers:
 
 Attokaren, M.K.*, Zhang, L.*, Mettupalli, S., Singer, A.C. (2026). 40 Hz audiovisual stimulation improves sustained attention and related brain oscillations. Imaging Neuroscience 4: IMAG.a.1229.
+
 Paulson, A.L., Zhang, L., Prichard, A.M., Singer, A.C. (2025). 40 Hz sensory stimulation enhances CA3-CA1 coordination and prospective coding during navigation in a mouse model of Alzheimer’s disease. Proc. Natl. Acad. Sci. 122 (17), e2419364122.
 
 Paulson, A.L., Zhang, L., Prichard, A.M., Singer, A.C. (2025). 40 Hz sensory stimulation enhances CA3-CA1 coordination and prospective coding during navigation in a mouse model of Alzheimer’s disease. Proc. Natl. Acad. Sci. 122 (17), e2419364122.
