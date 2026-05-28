@@ -5,8 +5,6 @@ Attokaren, M.K.*, Zhang, L.*, Mettupalli, S., Singer, A.C. (2026). 40 Hz audiovi
 
 Paulson, A.L., Zhang, L., Prichard, A.M., Singer, A.C. (2025). 40 Hz sensory stimulation enhances CA3-CA1 coordination and prospective coding during navigation in a mouse model of Alzheimer’s disease. Proc. Natl. Acad. Sci. 122 (17), e2419364122.
 
-Paulson, A.L., Zhang, L., Prichard, A.M., Singer, A.C. (2025). 40 Hz sensory stimulation enhances CA3-CA1 coordination and prospective coding during navigation in a mouse model of Alzheimer’s disease. Proc. Natl. Acad. Sci. 122 (17), e2419364122.
-
 Zhang, L.*, Fournier, J.*, Fallahnezhad, M., Paradis A.L., Rocherfort, C., Rondi-Reig, L. (2023). The cerebellum promotes sequential foraging strategies and contributes to the directional modulation of hippocampal place cells. iScience. 26, 10260.
 
 Zhang, L., Prince, S.M., Paulson, A.L., Singer, A.C. (2022). Goal discrimination in hippocampal non-place cells when place information is ambiguous. Proc. Natl. Acad. Sci. 119 (11), e2107337119.
